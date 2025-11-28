@@ -10,30 +10,12 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    protected function sendResponse($data, $message = null, $status = 200)
-    {
-        return response()->json([
-            'success' => true,
-            'message' => $message,
-            'data'    => $data,
-        ], $status);
-    }
-
-    protected function sendError($message, $errors = [], $status = 422)
-    {
-        return response()->json([
-            'success' => false,
-            'message' => $message,
-            'errors'  => $errors,
-        ], $status);
-    }
-
     public function index(Request $request)
     {
         $start  = $request->start ?? 0;
         $length = $request->length ?? 10;      
 
-        $query = Task::select(['id', 'title', 'status', 'priority', 'due_date']);
+        $query = Task::select(['id', 'title', 'status', 'priority', 'due_date'])->orderBy('id','desc');
         $totalRecords = Task::count();
 
         $totalFiltered = $query->count();
@@ -51,7 +33,7 @@ class TaskController extends Controller
     public function show($id)
     {
         $task = Task::findOrFail($id);
-        return $this->sendResponse($task, 'Tas', 200);
+        return $this->sendResponse($task, 'Task fetched successfully', 200);
     }
 
     public function store(StoreTaskRequest $request)

@@ -119,6 +119,8 @@
         let table = $("#taskTable").DataTable({
             processing: true,
             serverSide: true,
+            searching: false,
+            ordering : false,
             ajax: {
                 url: "/api/tasks",
                 method: "GET",
@@ -165,6 +167,7 @@
         $("#addTaskBtn").click(function() {
             $("#taskForm")[0].reset();
             $("#task_id").val("");
+            $(".error").text("");
             $("#taskModal").modal("show");
         });
 
